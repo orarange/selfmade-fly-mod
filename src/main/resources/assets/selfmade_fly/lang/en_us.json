@@ -1,0 +1,6 @@
+{
+  "key.categories.selfmade_fly": "Selfmade Fly",
+  "key.selfmade_fly.toggle": "Toggle flight",
+  "message.selfmade_fly.on": "Flight: ON (double-tap jump to fly, again to stop)",
+  "message.selfmade_fly.off": "Flight: OFF"
+}
