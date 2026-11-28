@@ -78,17 +78,22 @@ class FlightStateTest {
     void reportsOnGroundOnlyWhileFlyingWithModGrant() {
         FlightState s = new FlightState();
         // 印を付けていなければ、本当の値のまま
-        assertFalse(s.reportedOnGround(false, true));
-        assertTrue(s.reportedOnGround(true, false));
+        assertFalse(s.reportedOnGround(false));
+        assertTrue(s.reportedOnGround(true));
 
         s.toggle();
         s.tick(false, false);
-        assertTrue(s.reportedOnGround(false, true));
-        // 飛んでいない（落ちている・跳んでいる）ときは本当の値
-        assertFalse(s.reportedOnGround(false, false));
+        // オンのあいだは、飛んでいても落ちていても「地面にいる」（落ちている途中で飛び始めてもダメージを受けない）
+        assertTrue(s.reportedOnGround(false));
+
+        // オフにしたら、本当の値に戻る
+        s.toggle();
+        s.tick(false, true);
+        assertFalse(s.reportedOnGround(false));
 
         // クリエイティブ（サーバーが飛んでいることを知っている）ではさわらない
+        s.toggle();
         s.tick(true, true);
-        assertFalse(s.reportedOnGround(false, true));
+        assertFalse(s.reportedOnGround(false));
     }
 }

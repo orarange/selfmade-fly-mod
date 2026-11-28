@@ -67,11 +67,13 @@ public final class FlightState {
 
     /**
      * サーバーに送る「地面にいる」の値。
-     * この mod の印で飛んでいるあいだだけ「地面にいる」にする。サーバーは飛んでいることを知らないので、
-     * そのままだと、降りたときに飛んでいた高さのぶん落下のダメージを受けるため。
-     * 飛んでいないとき（落ちているときを含む）は、本当の値をそのまま送る。
+     * 飛行がオン（この mod が「飛んでよい」の印を付けている）のあいだは、空中でもずっと「地面にいる」にする。
+     * サーバーは飛んでいることを知らないので、空中にいたぶんを「落ちた高さ」として数え、
+     * 次に「地面にいる」を受け取ったときに落下のダメージにする。飛んでいるあいだだけ「地面にいる」にすると、
+     * 落ちている途中で飛び始めたとき（スペース2回）に、それまで落ちた高さのダメージを受けてしまうため、
+     * オンのあいだは落ちている途中も含めて数えさせない。オフのときは、本当の値をそのまま送る。
      */
-    public boolean reportedOnGround(boolean actualOnGround, boolean flying) {
-        return actualOnGround || (granted && flying);
+    public boolean reportedOnGround(boolean actualOnGround) {
+        return actualOnGround || granted;
     }
 }
