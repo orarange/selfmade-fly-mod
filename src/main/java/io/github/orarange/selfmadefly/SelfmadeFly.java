@@ -5,6 +5,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Abilities;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -27,15 +28,21 @@ public final class SelfmadeFly {
     /** 飛行のオン・オフ。LocalPlayerMixin（サーバーに送る「地面にいる」）からも読む */
     public static final FlightState STATE = new FlightState();
 
+    /** 設定の「操作」に出る、この mod のキーのまとまり（名前は lang の key.category.selfmade_fly.main） */
+    private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
+
     private static final KeyMapping TOGGLE = new KeyMapping(
             "key.selfmade_fly.toggle",
             KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_G,
-            "key.categories.selfmade_fly");
+            CATEGORY);
 
     public SelfmadeFly(IEventBus modBus) {
-        modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(TOGGLE));
+        modBus.addListener(RegisterKeyMappingsEvent.class, event -> {
+            event.registerCategory(CATEGORY);
+            event.register(TOGGLE);
+        });
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Pre.class, event -> tick());
     }
 
